@@ -77,7 +77,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         />
       </head>
 
-      <body className={`${vazir.variable} font-vazir bg-white antialiased`}>
+      <body className={`${vazir.variable} font-vazir bg-[var(--color-page)] antialiased`}>
         <SmoothScroll>
           <Header />
 

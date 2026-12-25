@@ -4,7 +4,6 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown, HelpCircle, Send } from "lucide-react";
 
-// تبدیل ارقام انگلیسی به فارسی
 const toPersianDigits = (num: number): string => {
   const farsiDigits = ["۰", "۱", "۲", "۳", "۴", "۵", "۶", "۷", "۸", "۹"];
   return num.toString().replace(/\d/g, (x) => farsiDigits[parseInt(x, 10)]);
@@ -12,24 +11,24 @@ const toPersianDigits = (num: number): string => {
 
 const faqs = [
   {
-    q: "الفیکس دقیقاً چه بخش‌هایی از دستگاه را پشتیبانی می‌کند؟",
-    a: "تمرکز الفیکس بر عیب‌یابی و تعمیر تخصصی بردهای الکترونیکی (ECU)، سیم‌کشی و برق موتورهای دیزل (به‌ویژه کامینز)، سیستم‌های سوخت‌رسانی کامان‌ریل، و طراحی سیستم‌های مانیتورینگ برای ماشین‌آلات راه‌سازی، کشاورزی و جرثقیل‌های صنعتی است.",
+    q: "الفیکس چه بخش‌هایی از ماشین آلات را پشتیبانی می‌کند؟",
+    a: "تمرکز الفیکس بر عیب‌یابی و تعمیر برق و برد الکترونیکی ماشین‌ آلات، همچنین سیستم‌های سوخت‌رسانی کامان‌ریل، موتورهای دیزلی و سیستم‌های مانتیتورینگ راهسازی و کشاورزی است.",
   },
   {
-    q: "برای جلوگیری از خواب دستگاه، خدمات در محل پروژه هم دارید؟",
-    a: "بله؛ با توجه به اینکه توقف ماشین‌آلات در معادن، پروژه‌های عمرانی یا خطوط تولید خسارت سنگینی به همراه دارد، در موارد اضطراری و پروژه‌های حساس، تیم فنی الفیکس امکان اعزام، عیب‌یابی دیاگ و رفع عیب در محل کارگاه را فراهم می‌کند.",
+    q: "آیا خدمات در محل پروژه هم ارائه می‌دهید؟",
+    a: "بله، باتوجه به توقف دستگاه در محل پروژه، امکان بازدید  و در صورت امکان، تعمیر در محل وجود دارد.",
   },
   {
-    q: "آیا بردهای نایاب یا قطعات خارج‌ازرده هم تعمیر می‌شوند؟",
-    a: "بله؛ یکی از مزیت‌های کلیدی الفیکس مهندسی معکوس و بازطراحی مدار است. قطعات الکترونیکی منسوخ یا غیرقابل‌تأمین در بازار از طریق معادل‌سازی استاندارد و مهندسی شده احیا می‌شوند.",
+    q: "آیا بردهای الکترونیکی خاص هم تعمیر می‌شوند؟",
+    a: "بله؛ یکی از مزیت‌های الفیکس، انجام تعمیرات بردهای الکترونیکی خاص و کمیاب می‌باشد.",
   },
   {
-    q: "مدت‌زمان اعلام نتیجه و هزینه عیب‌یابی چقدر است؟",
-    a: "بررسی اولیه و تست سیگنال معمولاً ظرف ۲۴ تا ۴۸ ساعت کاری انجام شده و گزارش دقیق خرابی همراه با برآورد زمان و هزینه قبل از شروع تعمیر به کارفرما اعلام می‌شود.",
+    q: "زمان اعلام نتیجه و هزینه عیب‌یابی چقدر است؟",
+    a: "مدت زمان اعلام نتیجه، بستگی به نوع برد و خرابی، حداکثر طی ۳ روز کاری انجام می‌گیرد.",
   },
   {
-    q: "برای استعلام اولیه یا هماهنگی تعمیر به چه اطلاعاتی نیاز است؟",
-    a: "کافی است مدل دقیق دستگاه، شرح خطای سیستم (یا کدهای خطا) و تصویری از پلاک دستگاه یا ظاهر برد را از طریق تلگرام ارسال فرمایید تا کارشناسان فنی راهنمایی کنند.",
+    q: "برای استعلام اولیه و یا هماهنگی جهت انجام تعمیرات به چه اطلاعاتی نیاز است؟",
+    a: "کافی است شرح خرابی، مدل دستگاه، خط سیستم، پلاک دستگاه و عکس  و فیلم از برد الکترونیکی و عملکرد دستگاه برای کارشناسان  ارسال گردد.",
   },
 ];
 
@@ -39,16 +38,16 @@ export default function HomeFaqSection() {
   return (
     <section
       dir="rtl"
-      className="relative overflow-hidden py-14 sm:py-20 px-4 sm:px-6 lg:px-8 bg-slate-900 border-t border-b border-slate-800/80 text-slate-100"
+      className="relative overflow-hidden py-14 sm:py-20 px-4 sm:px-6 lg:px-8 bg-[var(--color-ink-900)] border-t border-b border-[var(--color-ink-800)]/80 text-[var(--color-on-dark)]"
     >
-      {/* نور ملایم پس‌زمینه برای تفکیک بهتر و شکستن سیاهی یکدست */}
+      {/* نور ملایم پس‌زمینه */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="absolute top-1/2 -right-20 -translate-y-1/2 h-80 w-80 rounded-full bg-emerald-500/10 blur-3xl" />
+        <div className="absolute top-1/2 -right-20 -translate-y-1/2 h-80 w-80 rounded-full bg-[var(--color-accent-500)]/10 blur-3xl" />
       </div>
 
       <div className="relative z-10 mx-auto max-w-7xl">
         <div className="grid gap-8 lg:grid-cols-12 lg:gap-12 items-start">
-          {/* ── پنل سمت راست (خلوت، مینیمال و هدفمند) ── */}
+          {/* پنل سمت راست */}
           <div className="lg:col-span-5 lg:sticky lg:top-28">
             <motion.div
               initial={{ opacity: 0, y: 14 }}
@@ -56,32 +55,20 @@ export default function HomeFaqSection() {
               viewport={{ once: true }}
               transition={{ duration: 0.4, ease: [0.25, 0.1, 0.25, 1] }}
             >
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 px-3 py-1 text-xs font-semibold text-emerald-400">
-                <HelpCircle className="w-3.5 h-3.5" />
-                سؤالات متداول
-              </span>
-
-              <h2 className="mt-4 text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white leading-tight">
-                پاسخ به سوالات شما،{" "}
-                <span className="text-emerald-400 block sm:inline font-bold">
-                  سریع و شفاف
-                </span>
+            
+              <h2 className="mt-4 text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[var(--color-on-dark)] leading-tight">
+                سوالات <span className="text-[var(--color-accent-400)] font-bold">متداول</span>
               </h2>
 
-              <p className="mt-3 text-xs sm:text-sm text-slate-300 leading-relaxed max-w-md">
-                پاسخ به نکات پرتکرار درباره شیوه ارسال قطعات، نحوه پذیرش و
-                مدت‌زمان عیب‌یابی ماشین‌آلات صنعتی.
-              </p>
+              
 
-              <div className="mt-6 pt-5 border-t border-slate-800/80">
-                <p className="text-xs text-slate-400 mb-3">
-                  سؤالی دارید که در این لیست نیست؟
-                </p>
+              <div className="mt-6 pt-5 border-t border-[var(--color-ink-700)]/80">
+                
                 <a
                   href="https://t.me/+989375525707"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold px-5 shadow-lg shadow-emerald-950/40 transition-colors"
+                  className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-[var(--color-accent-600)] hover:bg-[var(--color-accent-500)] text-white text-xs sm:text-sm font-semibold px-5 shadow-lg shadow-[var(--color-accent-900)]/40 transition-colors"
                 >
                   <Send className="w-4 h-4 -rotate-45" />
                   ارتباط در تلگرام با واحد فنی
@@ -90,7 +77,7 @@ export default function HomeFaqSection() {
             </motion.div>
           </div>
 
-          {/* ── لیست آکاردئونی سوالات ── */}
+          {/* لیست آکاردئونی سوالات */}
           <div className="lg:col-span-7">
             <div className="space-y-2.5 sm:space-y-3">
               {faqs.map((faq, i) => {
@@ -108,8 +95,8 @@ export default function HomeFaqSection() {
                     }}
                     className={`overflow-hidden rounded-xl border transition-colors ${
                       isOpen
-                        ? "bg-slate-800/90 border-emerald-500/40 shadow-md shadow-emerald-950/20"
-                        : "bg-slate-800/40 hover:bg-slate-800/60 border-slate-700/60"
+                        ? "bg-[var(--color-ink-800)]/90 border-[var(--color-accent-500)]/40 shadow-md shadow-[var(--color-accent-900)]/20"
+                        : "bg-[var(--color-ink-800)]/40 hover:bg-[var(--color-ink-800)]/60 border-[var(--color-ink-700)]/60"
                     }`}
                   >
                     <button
@@ -122,8 +109,8 @@ export default function HomeFaqSection() {
                         <span
                           className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-lg text-xs font-bold transition-colors ${
                             isOpen
-                              ? "bg-emerald-500/20 text-emerald-400"
-                              : "bg-slate-700/60 text-slate-400"
+                              ? "bg-[var(--color-accent-500)]/20 text-[var(--color-accent-400)]"
+                              : "bg-[var(--color-ink-700)]/60 text-[var(--color-on-dark-muted)]"
                           }`}
                         >
                           {toPersianDigits(i + 1)}
@@ -131,8 +118,8 @@ export default function HomeFaqSection() {
                         <span
                           className={`text-xs sm:text-sm md:text-base font-medium transition-colors ${
                             isOpen
-                              ? "text-emerald-300 font-semibold"
-                              : "text-slate-200"
+                              ? "text-[var(--color-accent-300)] font-semibold"
+                              : "text-[var(--color-on-dark)]"
                           }`}
                         >
                           {faq.q}
@@ -142,8 +129,8 @@ export default function HomeFaqSection() {
                       <span
                         className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md transition-transform duration-200 ${
                           isOpen
-                            ? "rotate-180 text-emerald-400"
-                            : "text-slate-400"
+                            ? "rotate-180 text-[var(--color-accent-400)]"
+                            : "text-[var(--color-on-dark-muted)]"
                         }`}
                         aria-hidden="true"
                       >
@@ -164,8 +151,8 @@ export default function HomeFaqSection() {
                           }}
                           className="overflow-hidden"
                         >
-                          <div className="px-4 pb-4 sm:px-5 sm:pb-4.5 pt-1 text-slate-300 border-t border-slate-700/50">
-                            <p className="text-xs sm:text-sm leading-6 sm:leading-7 text-slate-300 font-light">
+                          <div className="px-4 pb-4 sm:px-5 sm:pb-4.5 pt-1 text-[var(--color-on-dark-body)] border-t border-[var(--color-ink-700)]/50">
+                            <p className="text-xs sm:text-sm leading-6 sm:leading-7 font-light">
                               {faq.a}
                             </p>
                           </div>

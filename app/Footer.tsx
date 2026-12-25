@@ -15,26 +15,43 @@ import {
   ShieldCheck,
 } from "lucide-react";
 
-// تبدیل ارقام به فارسی
 const toPersianDigits = (text: string | number): string => {
   const farsiDigits = ["۰", "۱", "۲", "۳", "۴", "۵", "۶", "۷", "۸", "۹"];
   return text.toString().replace(/\d/g, (x) => farsiDigits[parseInt(x, 10)]);
 };
 
-// لینک‌های واقعی استخراج‌شده از سورس پروژه
 const SERVICE_LINKS = [
-  { title: "تعمیر بردهای الکترونیکی و ECU", href: "/services/board-repair" },
-  { title: "برق و اتوماسیون ماشین‌آلات", href: "/services/machinery-systems" },
-  { title: "عیب‌یابی موتورهای کامینز", href: "/services/cummins-engine" },
-  { title: "تست و کالیبراسیون کامان‌ریل", href: "/services/common-rail" },
-  { title: "الکترونیک جرثقیل‌های صنعتی", href: "/services/crane-industrial" },
+  {
+    title: "عیب‌یابی سیم‌کشی ماشین‌آلات راهسازی و کشاورزی",
+    href: "/services/board-repair",
+  },
+  {
+    title: "تعمیرات تخصصی بردهای الکترونیکی",
+    href: "/services/machinery-systems",
+  },
+  {
+    title: "طراحی، ساخت و نصب سیستم‌های مانیتورینگ",
+    href: "/services/cummins-engine",
+  },
+  {
+    title: "عیب‌یابی تخصصی برق موتورهای کامینز",
+    href: "/services/common-rail",
+  },
+  {
+    title: "عیب‌‌یابی سیستم‌ سوخت‌رسانی کامان‌ریل موتورهای دیزل",
+    href: "/services/crane-industrial",
+  },
+  {
+    title: "عیب‌یابی پروتکل CANBUS ماشین‌آلات",
+    href: "/services/canbus",
+  },
 ];
 
 const COMPANY_LINKS = [
   { title: "پروژه‌ها و نمونه‌کارها", href: "/portfolio" },
-  { title: "رزومه و سوابق تخصصی", href: "/about/resume" },
-  { title: "اختراعات و نوآوری‌ها", href: "/about/invention" },
-  { title: "گواهینامه‌های استاندارد", href: "/about/certificates" },
+  { title: "سوابق", href: "/about/resume" },
+  { title: "نوآوری‌ها", href: "/about/invention" },
+  { title: "گواهینامه‌ها ", href: "/about/certificates" },
   { title: "تماس و نشانی کارگاه", href: "/contact" },
 ];
 
@@ -100,21 +117,21 @@ export default function Footer() {
   return (
     <footer
       dir="rtl"
-      className="relative overflow-hidden bg-slate-950 text-slate-200 border-t border-slate-800/80"
+      className="relative overflow-hidden bg-[var(--color-ink-900)] text-[var(--color-on-dark-body)] border-t border-[var(--color-ink-800)]/80"
     >
-      {/* هدر بالا خط مهندسی سبز رنگ پیوسته با پس‌زمینه */}
+      {/* هدر بالا خط مهندسی سبز رنگ */}
       <div
         aria-hidden="true"
-        className="h-1 w-full bg-gradient-to-r from-emerald-500/10 via-emerald-500 to-emerald-500/10"
+        className="h-1 w-full bg-gradient-to-r from-[var(--color-accent-500)]/10 via-[var(--color-accent-500)] to-[var(--color-accent-500)]/10"
       />
 
-      <div className="relative z-10 mx-auto max-w-7xl px-4 pt-12 pb-8 sm:px-6 lg:px-8">
-        {/* گرید اصلی ۴ ستونه شبیه ساختار سایت‌های مهندسی بین‌المللی */}
-        <div className="grid grid-cols-1 gap-10 pb-12 border-b border-slate-800/80 md:grid-cols-2 lg:grid-cols-12 lg:gap-8">
-          {/* ستون ۱: هویت، برند و ارتباط مستقیم (عرض ۴ ستون در دسکتاپ) */}
-          <div className="lg:col-span-4 space-y-5">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 pt-10 pb-6 sm:px-6 lg:px-8">
+        {/* گرید اصلی */}
+        <div className="grid grid-cols-1 gap-8 pb-8 border-b border-[var(--color-ink-800)]/80 md:grid-cols-2 lg:grid-cols-12 lg:gap-8">
+          {/* ستون ۱: هویت برند */}
+          <div className="lg:col-span-4 space-y-4">
             <div className="flex items-center gap-3">
-              <div className="relative h-12 w-12 shrink-0 rounded-xl bg-slate-900 border border-slate-800 p-2 shadow-inner">
+              <div className="relative h-12 w-12 shrink-0 rounded-xl bg-[var(--color-ink-800)] border border-[var(--color-ink-700)] p-2 shadow-inner">
                 <Image
                   src="/images/logo-elefix.svg"
                   alt="لوگوی الکترونیک صنعتی الفیکس"
@@ -124,46 +141,44 @@ export default function Footer() {
                 />
               </div>
               <div>
-                <span className="text-xl font-black tracking-tight text-white block">
+                <span className="text-xl font-black tracking-tight text-[var(--color-on-dark)] block">
                   الفیکس
                 </span>
-                <span className="text-[10px] font-bold tracking-widest text-emerald-400 uppercase">
+                <span className="text-[10px] font-bold tracking-widest text-[var(--color-accent-400)] uppercase">
                   ELEFIX INDUSTRIAL ELECTRONICS
                 </span>
               </div>
             </div>
 
-            <p className="text-xs sm:text-sm leading-relaxed text-slate-400 font-light">
-              مرکز تخصصی عیب‌یابی و تعمیر بردهای الکترونیکی (ECU)، سیستم‌های
-              دیزل کامینز، سوخت‌رسانی کامان‌ریل و برق صنعتی ماشین‌آلات سنگین
-              راه‌سازی و صنایع نفت و گاز.
+            <p className="text-xs leading-relaxed text-[var(--color-on-dark-muted)] font-light">
+              تعمیرات سیستم‌های الکترونیکی
             </p>
 
-            <div className="space-y-2.5 pt-2 text-xs text-slate-300">
+            <div className="space-y-2 text-xs text-[var(--color-on-dark-body)]">
               <div className="flex items-center gap-2.5">
-                <MapPin className="w-4 h-4 text-emerald-400 shrink-0" />
-                <span>تهران، پرند — خدمات و پذیرش قطعات از سراسر کشور</span>
+                <MapPin className="w-4 h-4 text-[var(--color-accent-400)] shrink-0" />
+                <span>تهران، پرند — خدمات از سراسر کشور</span>
               </div>
               <div className="flex items-center gap-2.5">
-                <PhoneCall className="w-4 h-4 text-emerald-400 shrink-0" />
+                <PhoneCall className="w-4 h-4 text-[var(--color-accent-400)] shrink-0" />
                 <a
                   href="tel:09375525707"
                   dir="ltr"
-                  className="font-mono text-slate-300 hover:text-emerald-400 transition-colors"
+                  className="font-mono text-[var(--color-on-dark-body)] hover:text-[var(--color-accent-400)] transition-colors"
                 >
                   {toPersianDigits("0937 552 5707")}
                 </a>
               </div>
             </div>
 
-            {/* آیکون شبکه‌های اجتماعی و حرفه‌ای */}
+            {/* شبکه‌های اجتماعی */}
             <div className="flex items-center gap-2.5 pt-1">
               <a
                 href={TELEGRAM_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="کانال و پشتیبانی تلگرام"
-                className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-800 bg-slate-900 text-slate-400 transition hover:border-emerald-500/60 hover:bg-emerald-500/10 hover:text-emerald-400"
+                className="flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--color-ink-700)] bg-[var(--color-ink-800)] text-[var(--color-on-dark-muted)] transition hover:border-[var(--color-accent-500)]/60 hover:bg-[var(--color-accent-500)]/10 hover:text-[var(--color-accent-400)]"
               >
                 <TelegramIcon />
               </a>
@@ -172,33 +187,33 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="پروفایل لینکدین مدیریت فنی"
-                className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-800 bg-slate-900 text-slate-400 transition hover:border-emerald-500/60 hover:bg-emerald-500/10 hover:text-emerald-400"
+                className="flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--color-ink-700)] bg-[var(--color-ink-800)] text-[var(--color-on-dark-muted)] transition hover:border-[var(--color-accent-500)]/60 hover:bg-[var(--color-accent-500)]/10 hover:text-[var(--color-accent-400)]"
               >
                 <LinkedInIcon />
               </a>
               <a
                 href="mailto:shademanimohammad@gmail.com"
                 aria-label="مکاتبه ایمیلی"
-                className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-800 bg-slate-900 text-slate-400 transition hover:border-emerald-500/60 hover:bg-emerald-500/10 hover:text-emerald-400"
+                className="flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--color-ink-700)] bg-[var(--color-ink-800)] text-[var(--color-on-dark-muted)] transition hover:border-[var(--color-accent-500)]/60 hover:bg-[var(--color-accent-500)]/10 hover:text-[var(--color-accent-400)]"
               >
                 <Mail className="w-4 h-4" />
               </a>
             </div>
           </div>
 
-          {/* ستون ۲: خدمات تخصصی (عرض ۳ ستون در دسکتاپ) */}
+          {/* ستون ۲: خدمات تخصصی */}
           <div className="lg:col-span-3">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-4 pb-2 border-b border-slate-800/80">
-              خدمات تخصصی مهندسی
+            <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--color-accent-400)] mb-3 pb-1.5 border-b border-[var(--color-ink-800)]/80">
+              خدمات
             </h3>
-            <ul className="space-y-2.5">
+            <ul className="space-y-2">
               {SERVICE_LINKS.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="group inline-flex items-center gap-1.5 text-xs sm:text-sm text-slate-400 hover:text-emerald-300 transition-colors"
+                    className="group inline-flex items-center gap-1.5 text-xs sm:text-sm text-[var(--color-on-dark-muted)] hover:text-[var(--color-accent-300)] transition-colors"
                   >
-                    <ChevronLeft className="w-3.5 h-3.5 text-slate-600 transition-transform group-hover:-translate-x-1 group-hover:text-emerald-400" />
+                    <ChevronLeft className="w-3.5 h-3.5 text-[var(--color-ink-600)] transition-transform group-hover:-translate-x-1 group-hover:text-[var(--color-accent-400)]" />
                     <span>{link.title}</span>
                   </Link>
                 </li>
@@ -206,19 +221,19 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* ستون ۳: درباره و گواهی‌ها (عرض ۲ ستون در دسکتاپ) */}
+          {/* ستون ۳: درباره و گواهی‌ها */}
           <div className="lg:col-span-2">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-4 pb-2 border-b border-slate-800/80">
-              رزومه و صلاحیت‌ها
+            <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--color-accent-400)] mb-3 pb-1.5 border-b border-[var(--color-ink-800)]/80">
+              درباره ما
             </h3>
-            <ul className="space-y-2.5">
+            <ul className="space-y-2">
               {COMPANY_LINKS.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="group inline-flex items-center gap-1.5 text-xs sm:text-sm text-slate-400 hover:text-emerald-300 transition-colors"
+                    className="group inline-flex items-center gap-1.5 text-xs sm:text-sm text-[var(--color-on-dark-muted)] hover:text-[var(--color-accent-300)] transition-colors"
                   >
-                    <ChevronLeft className="w-3.5 h-3.5 text-slate-600 transition-transform group-hover:-translate-x-1 group-hover:text-emerald-400" />
+                    <ChevronLeft className="w-3.5 h-3.5 text-[var(--color-ink-600)] transition-transform group-hover:-translate-x-1 group-hover:text-[var(--color-accent-400)]" />
                     <span>{link.title}</span>
                   </Link>
                 </li>
@@ -226,22 +241,21 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* ستون ۴: اکشن‌باکس استعلام تلگرامی (عرض ۳ ستون در دسکتاپ) */}
+          {/* ستون ۴: استعلام تلگرامی */}
           <div className="lg:col-span-3">
-            <div className="rounded-2xl border border-slate-800 bg-slate-900/90 p-5 shadow-lg relative">
-              <div className="flex items-center gap-2.5 text-emerald-400 mb-2">
+            <div className="rounded-2xl border border-[var(--color-ink-700)] bg-[var(--color-ink-800)]/90 p-4 shadow-lg relative">
+              <div className="flex items-center gap-2.5 text-[var(--color-accent-400)] mb-2">
                 <Send className="w-4 h-4 -rotate-45" />
                 <span className="text-xs font-bold uppercase tracking-wide">
-                  استعلام و مشاوره فنی
+                  استعلام فنی
                 </span>
               </div>
 
-              <p className="text-xs text-slate-400 leading-relaxed mb-4">
-                شماره خود را ثبت کنید تا مستقیماً به گفت‌وگوی تلگرام واحد فنی
-                متصل شوید:
+              <p className="text-xs text-[var(--color-on-dark-muted)] leading-relaxed mb-3">
+                شماره خود را ثبت کنید تا به واحد فنی متصل شوید.
               </p>
 
-              <form onSubmit={handleSubmit} className="space-y-2.5">
+              <form onSubmit={handleSubmit} className="space-y-2">
                 <div className="relative">
                   <input
                     type="tel"
@@ -250,23 +264,23 @@ export default function Footer() {
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="۰۹۱۲ ۰۰۰ ۰۰۰۰"
-                    className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-left text-xs text-white placeholder-slate-600 outline-none transition focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500"
+                    className="w-full rounded-xl border border-[var(--color-ink-700)] bg-[var(--color-ink-900)] px-3.5 py-2.5 text-left text-xs text-[var(--color-on-dark)] placeholder-[var(--color-ink-600)] outline-none transition focus:border-[var(--color-accent-500)] focus:ring-1 focus:ring-[var(--color-accent-500)]"
                   />
                 </div>
 
                 <button
                   type="submit"
-                  className="w-full flex items-center justify-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 py-2.5 px-4 text-xs font-bold text-white shadow-md shadow-emerald-950/40 transition-colors active:scale-[0.98]"
+                  className="w-full flex items-center justify-center gap-2 rounded-xl bg-[var(--color-accent-600)] hover:bg-[var(--color-accent-500)] py-2.5 px-4 text-xs font-bold text-white shadow-md shadow-[var(--color-accent-900)]/40 transition-colors active:scale-[0.98]"
                 >
                   <Send className="w-3.5 h-3.5 -rotate-45" />
-                  ارسال پیام در تلگرام
+                  ارسال در تلگرام
                 </button>
 
                 {message && (
                   <div
                     className={`mt-2 flex items-start gap-1.5 rounded-lg border p-2 text-[11px] leading-5 ${
                       status === "success"
-                        ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
+                        ? "border-[var(--color-accent-500)]/30 bg-[var(--color-accent-500)]/10 text-[var(--color-accent-300)]"
                         : "border-red-500/30 bg-red-500/10 text-red-300"
                     }`}
                   >
@@ -281,16 +295,16 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* نوار کپی‌رایت زیرین (کاملاً مهندسی و مینیمال) */}
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] sm:text-xs text-slate-500">
+        {/* نوار کپی‌رایت زیرین */}
+        <div className="pt-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] sm:text-xs text-[var(--color-on-dark-muted)]">
           <div className="flex items-center gap-2">
-            <ShieldCheck className="w-4 h-4 text-emerald-500/70" />
+            <ShieldCheck className="w-4 h-4 text-[var(--color-accent-500)]/70" />
             <p>
               © {toPersianDigits(currentYear)}{" "}
-              <span className="text-slate-300 font-medium">
+              <span className="text-[var(--color-on-dark-body)] font-medium">
                 الفیکس (ELEFIX)
               </span>{" "}
-              — کلیه حقوق و مستندات فنی محفوظ است.
+              — کلیه حقوق محفوظ است.
             </p>
           </div>
           <p>
@@ -299,7 +313,7 @@ export default function Footer() {
               href="https://www.linkedin.com/in/arezoo-nemati"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-slate-400 hover:text-emerald-400 transition-colors font-medium inline-flex items-center gap-1"
+              className="text-[var(--color-on-dark-muted)] hover:text-[var(--color-accent-400)] transition-colors font-medium inline-flex items-center gap-1"
             >
               آرزو نعمتی
               <ExternalLink className="w-3 h-3" />

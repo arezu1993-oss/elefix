@@ -1,141 +1,98 @@
 "use client";
 
-import React from "react";
+import { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
-import Link from "next/link";
-import { motion, type Variants } from "framer-motion";
-import { ArrowLeft, CheckCircle2 } from "lucide-react";
+import { useReducedMotion } from "framer-motion";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
-const containerVariants: Variants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.12,
-      delayChildren: 0.15,
-    },
-  },
-};
+interface Slide {
+  id: number;
+  image: string;
+  alt: string;
+}
 
-const itemVariants: Variants = {
-  hidden: { opacity: 0, y: 16 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.65,
-      ease: [0.16, 1, 0.3, 1] as const,
-    },
+const SLIDES: Slide[] = [
+  {
+    id: 1,
+    image: "/images/hero-lab.jpg",
+    alt: "لابراتوار مهندسی معکوس الکترونیک ماشین آلات سنگین",
   },
-};
+  {
+    id: 2,
+    image: "/images/featured.jpg",
+    alt: "خدمات تخصصی الکترونیک صنعتی ماشین آلات راهسازی و کشاورزی",
+  },
+];
+
+const AUTOPLAY_DELAY = 7000;
 
 export default function HeroSlider() {
+  const [page, setPage] = useState(0);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const reduced = useReducedMotion();
+
+  const paginate = useCallback((step: number) => {
+    setPage((index) => (index + step + SLIDES.length) % SLIDES.length);
+  }, []);
+
+  useEffect(() => {
+    if (hovered || focused || reduced) return;
+    const timer = window.setTimeout(() => paginate(1), AUTOPLAY_DELAY);
+    return () => window.clearTimeout(timer);
+  }, [hovered, focused, reduced, page, paginate]);
+
   return (
     <section
-      className="relative w-full h-screen min-h-[600px] flex items-center overflow-hidden bg-neutral-950 text-white"
       dir="rtl"
+      aria-label="خدمات الِفیکس"
+      className="relative isolate flex min-h-svh w-full items-center overflow-hidden bg-ink-900 text-white"
+      onPointerEnter={(event) => setHovered(event.pointerType === "mouse")}
+      onPointerLeave={() => setHovered(false)}
+      onFocus={(event) => setFocused(event.target.matches(":focus-visible"))}
+      onBlur={() => setFocused(false)}
     >
-      {/* پس‌زمینه سینمایی با نورپردازی مهندسی */}
-      <div className="absolute inset-0 z-0 pointer-events-none select-none">
-        <div className="absolute inset-0 bg-gradient-to-l from-neutral-950/95 via-neutral-950/75 to-neutral-950/30 z-10" />
-        <div className="absolute inset-0 bg-gradient-to-t from-neutral-950/80 via-transparent to-neutral-950/50 z-10" />
-
-        <Image
-          src="/images/hero-lab.jpg"
-          alt="لابراتوار مهندسی معکوس الکترونیک ماشین آلات سنگین"
-          fill
-          priority
-          className="object-cover object-center brightness-90"
-          sizes="100vw"
-        />
-
-        {/* گرید ظریف صنعتی */}
+      {SLIDES.map((slide, index) => (
         <div
-          className="absolute inset-0 z-10 opacity-15"
-          style={{
-            backgroundImage:
-              "linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px)",
-            backgroundSize: "64px 64px",
-          }}
-        />
+          key={slide.id}
+          aria-hidden={page !== index}
+          className={`absolute inset-0 -z-20 transition-opacity duration-700 ease-in-out motion-reduce:transition-none ${page === index ? "opacity-100" : "opacity-0"}`}
+        >
+          <Image src={slide.image} alt={slide.alt} fill sizes="100vw"
+            fetchPriority={index === 0 ? "high" : "low"}
+            loading="eager" className="object-cover" />
+        </div>
+      ))}
+      <div className="absolute inset-0 -z-10 bg-linear-to-l from-ink-900/85 via-ink-900/55 to-ink-900/15" />
+      <div className="absolute inset-0 -z-10 bg-linear-to-b from-black/70 via-transparent via-30% to-black/50" />
+
+      <div className="mx-auto w-full max-w-[1600px] px-[7%] py-32 lg:px-[10%]">
+        <div className="max-w-3xl">
+          <h1 className="text-[clamp(2.1rem,5vw,4.75rem)] leading-[1.35] font-black text-white">
+            توقف ماشین آلات، توقف پروژه است.
+          </h1>
+          <p className="mt-4 max-w-lg text-sm leading-8 text-white/90 sm:text-lg sm:leading-9">
+            تعمیرات تخصصی برق و بردهای الکترونیکی ماشین آلات راهسازی و کشاورزی
+          </p>
+        </div>
       </div>
 
-      {/* محتوای هیرو به صورت Staggered Animation */}
-      <div className="container mx-auto px-6 sm:px-8 lg:px-12 z-20 pt-16">
-        <motion.div
-          className="max-w-3xl"
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-        >
-          {/* نشان هویت تخصصی */}
-          <motion.div variants={itemVariants} className="mb-5 inline-block">
-            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-neutral-900/90 border border-neutral-700/70 text-xs sm:text-sm text-neutral-300 backdrop-blur-md">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)]" />
-              <span className="font-bold text-white tracking-wide">
-                دکتر محمد شادمانی
-              </span>
-              <span className="text-neutral-500">•</span>
-              <span>دکتری بیوسیستم و عیب‌یابی ماشین‌آلات</span>
-            </div>
-          </motion.div>
-
-          {/* تیتر اصلی مقتدر */}
-          <motion.h1
-            variants={itemVariants}
-            className="text-3xl sm:text-5xl lg:text-[46px] font-black leading-[1.25] text-white tracking-tight"
-          >
-            توقف ماشین‌آلات، توقف پروژه است؛
-            <br />
-            <span className="text-emerald-400">احیای تخصصی مغز متفکر</span>{" "}
-            تجهیزات سنگین
-          </motion.h1>
-
-          {/* زیرتیتر خلاصه و گزیده */}
-          <motion.p
-            variants={itemVariants}
-            className="text-sm sm:text-base lg:text-lg text-neutral-300 mt-5 max-w-2xl font-light leading-relaxed"
-          >
-            عیب‌یابی میدانی، تعمیرات فوق‌تخصصی ECU و مهندسی معکوس بردهای
-            الکترونیکی در شرایط کمبود و تحریم قطعات.
-          </motion.p>
-
-          {/* ۲ ویژگی کلیدی به شکل بولت مینیمال */}
-          <motion.div
-            variants={itemVariants}
-            className="mt-6 flex flex-wrap items-center gap-y-2 gap-x-6 text-xs sm:text-sm text-neutral-400 font-normal"
-          >
-            <span className="inline-flex items-center gap-1.5">
-              <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-              تعهد کامل تا استارت و تحویل میدانی دستگاه
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-              دارای ثبت اختراع صنعتی در سیستم‌های هیدرولیک
-            </span>
-          </motion.div>
-
-          {/* دکمه‌های اکشن */}
-          <motion.div
-            variants={itemVariants}
-            className="mt-8 flex flex-wrap items-center gap-4"
-          >
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-neutral-950 font-bold px-7 py-3 rounded-lg text-sm sm:text-base transition duration-200 shadow-lg shadow-emerald-500/25 active:scale-[0.98]"
-            >
-              <span>پذیرش و بررسی فوری برد</span>
-              <ArrowLeft className="w-4 h-4" />
-            </Link>
-
-            <Link
-              href="/portfolio"
-              className="inline-flex items-center gap-2 bg-neutral-900/80 hover:bg-neutral-800 text-neutral-200 border border-neutral-700/80 px-6 py-3 rounded-lg text-sm sm:text-base transition duration-200 backdrop-blur-sm"
-            >
-              <span>نمونه‌کارها و سوابق</span>
-            </Link>
-          </motion.div>
-        </motion.div>
+      <div className="absolute inset-x-0 bottom-7 flex items-center justify-center gap-3 sm:bottom-10">
+        <button type="button" aria-label="اسلاید قبلی" onClick={() => paginate(-1)}
+          className="grid size-11 place-items-center rounded-full hover:bg-white/15 lg:absolute lg:right-[3%] lg:bottom-[calc(50svh-62px)]">
+          <ChevronRight size={36} strokeWidth={1.3} />
+        </button>
+        {SLIDES.map((slide, index) => (
+          <button type="button" key={slide.id} onClick={() => setPage(index)}
+            aria-label={`اسلاید ${index + 1}`} aria-current={page === index}
+            className="group flex h-11 w-12 items-center">
+            <span className={`h-0.5 w-full transition-colors duration-700 ${page === index ? "bg-white" : "bg-white/40 group-hover:bg-white/75"}`} />
+          </button>
+        ))}
+        <button type="button" aria-label="اسلاید بعدی" onClick={() => paginate(1)}
+          className="grid size-11 place-items-center rounded-full hover:bg-white/15 lg:absolute lg:left-[3%] lg:bottom-[calc(50svh-62px)]">
+          <ChevronLeft size={36} strokeWidth={1.3} />
+        </button>
       </div>
     </section>
   );
