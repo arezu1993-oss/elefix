@@ -5,10 +5,16 @@ import Image from "next/image";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 const standards = [
-  { title: "۹ سال تجربه", image: "/images/standards/standard-1.jpg" },
-  { title: "دکتری مهندسی ماشین آلات", image: "/images/standards/standard-2.jpg" },
+  { title: "۹ سال تجربه", image: "/images/standards/standard-1.png" },
+  {
+    title: "احیای بردهای کمیاب ماشین آلات",
+    image: "/images/standards/standard-4.jpg",
+  },
+  {
+    title: "تحصیلات آکادمیک",
+    image: "/images/standards/standard-2.png",
+  },
   { title: "تست تعمیرات زیر بار", image: "/images/standards/standard-3.jpg" },
-  { title: "احیای بردهای کمیاب ماشین آلات خاص", image: "/images/standards/standard-4.jpg" },
 ];
 
 const controlStyle =

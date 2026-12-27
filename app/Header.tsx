@@ -6,7 +6,9 @@ import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { usePathname } from "next/navigation";
 
-import { ChevronDown, Menu, Phone, X } from "lucide-react";
+import {
+  Activity, BriefcaseBusiness, Cable, ChevronDown, CircuitBoard, Fuel, Menu, MonitorCog, Network, Phone, X,
+} from "lucide-react";
 
 interface Child {
   label: string;
@@ -24,80 +26,9 @@ const PHONE = "۰۹۳۷۵۵۲۵۷۰۷";
 const PHONE_TEL = "09375525707";
 const LOGO_SRC = "/images/logo-elefix.svg";
 
+const serviceIconProps = { size: 22, strokeWidth: 1.8, className: "text-accent-700" };
+
 const Icons = {
-  machinery: (
-    <svg
-      width="18"
-      height="18"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.6"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <rect x="2" y="6" width="20" height="12" rx="2" />
-      <circle cx="12" cy="12" r="3" />
-      <path d="M6 12h.01M18 12h.01" />
-    </svg>
-  ),
-  board: (
-    <svg
-      width="18"
-      height="18"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.6"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <rect x="4" y="4" width="16" height="16" rx="2" />
-      <path d="M9 9h6v6H9zM9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3" />
-    </svg>
-  ),
-  crane: (
-    <svg
-      width="18"
-      height="18"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.6"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M3 21h18M5 21V7l8-4 6 4v14M13 3v18M9 9h1M9 13h1M9 17h1" />
-    </svg>
-  ),
-  engine: (
-    <svg
-      width="18"
-      height="18"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.6"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
-    </svg>
-  ),
-  fuel: (
-    <svg
-      width="18"
-      height="18"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.6"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M3 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18M15 10h4a2 2 0 0 1 2 2v7a3 3 0 0 1-6 0M3 14h12" />
-    </svg>
-  ),
   certificate: (
     <svg
       width="18"
@@ -155,36 +86,36 @@ const NAV: NavItem[] = [
       {
         label: "عیب‌یابی سیم‌کشی ماشین‌آلات راهسازی و کشاورزی",
         href: "/services/machinery-systems",
-        icon: Icons.machinery,
+        icon: <Cable {...serviceIconProps} />,
       },
       {
         label: "تعمیرات تخصصی بردهای الکترونیکی",
         href: "/services/board-repair",
-        icon: Icons.board,
+        icon: <CircuitBoard {...serviceIconProps} />,
       },
       {
         label: "طراحی، ساخت و نصب سیستم‌های مانیتورینگ",
         href: "/services/crane-industrial",
-        icon: Icons.crane,
+        icon: <MonitorCog {...serviceIconProps} />,
       },
       {
         label: "عیب‌یابی تخصصی برق موتورهای کامینز",
         href: "/services/cummins-engine",
-        icon: Icons.engine,
+        icon: <Activity {...serviceIconProps} />,
       },
       {
         label: "عیب‌‌یابی سیستم‌ سوخت‌رسانی کامان‌ریل موتورهای دیزل",
         href: "/services/common-rail",
-        icon: Icons.fuel,
+        icon: <Fuel {...serviceIconProps} />,
       },
       {
         label: "عیب‌یابی پروتکل CANBUS ماشین‌آلات",
         href: "/services/canbus",
-        icon: Icons.machinery,
+        icon: <Network {...serviceIconProps} />,
       },
     ],
   },
-  { label: "پروژه‌ها و نمونه‌کارها", href: "/portfolio" },
+  { label: "عیب‌یابی آنلاین", href: "/online-troubleshooting" },
   {
     label: "درباره ما",
     href: "/about",
@@ -203,6 +134,11 @@ const NAV: NavItem[] = [
         label: "سوابق",
         href: "/about/resume",
         icon: Icons.resume,
+      },
+      {
+        label: "پروژه‌ها و نمونه‌کارها",
+        href: "/portfolio",
+        icon: <BriefcaseBusiness size={18} strokeWidth={1.6} />,
       },
     ],
   },
@@ -338,7 +274,8 @@ export default function Header({ overlay = true }: { overlay?: boolean }) {
           <nav aria-label="منوی اصلی" className="hidden h-full items-center gap-7 text-sm font-medium lg:flex xl:gap-10 xl:text-base">
             {NAV.map((item) => {
               const open = menu === item.href;
-              const current = pathname === item.href || pathname.startsWith(item.href + "/");
+              const current = pathname === item.href || pathname.startsWith(item.href + "/") ||
+                item.children?.some((child) => pathname === child.href);
               const style = "flex h-full items-center gap-1 border-b-2 pt-0.5 transition-colors hover:border-accent-400 " +
                 (open || current ? "border-accent-400" : "border-transparent");
               return (

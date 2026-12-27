@@ -52,7 +52,6 @@ const COMPANY_LINKS = [
   { title: "سوابق", href: "/about/resume" },
   { title: "نوآوری‌ها", href: "/about/invention" },
   { title: "گواهینامه‌ها ", href: "/about/certificates" },
-  { title: "تماس و نشانی کارگاه", href: "/contact" },
 ];
 
 const TELEGRAM_URL = "https://t.me/+989375525707";
@@ -166,7 +165,7 @@ export default function Footer() {
                   dir="ltr"
                   className="font-mono text-[var(--color-on-dark-body)] hover:text-[var(--color-accent-400)] transition-colors"
                 >
-                  {toPersianDigits("0937 552 5707")}
+                  {toPersianDigits("09375525707")}
                 </a>
               </div>
             </div>

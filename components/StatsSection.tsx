@@ -8,28 +8,29 @@ const brands = [
   { name: "John Deere", slug: "john-deere" },
   { name: "Atlas GmbH", slug: "atlas-gmbh" },
   { name: "Terex", slug: "terex" },
-  { name: "Grove", slug: "grove" },
-  { name: "Valtra", slug: "valtra" },
+  { name: "Grove", slug: "grove", textOnly: true },
+  { name: "Valtra", slug: "valtra", textOnly: true },
   { name: "CLAAS", slug: "claas" },
   { name: "SANY", slug: "sany" },
   { name: "Zoomlion", slug: "zoomlion" },
-  { name: "Daewoo", slug: "daewoo" },
+  { name: "Daewoo", slug: "daewoo", textOnly: true },
   { name: "Doosan", slug: "doosan" },
 ];
 
-function BrandLogo({ name, slug }: (typeof brands)[number]) {
+function BrandLogo({ name, slug, textOnly }: (typeof brands)[number]) {
   const [missing, setMissing] = useState(false);
 
+  if (textOnly || missing) {
+    return (
+      <span className="grid h-14 w-full max-w-32 place-items-center text-center text-xl leading-tight font-black tracking-tight text-accent-600 sm:text-2xl">
+        {name}
+      </span>
+    );
+  }
+
   return (
-    <div
-      aria-hidden="true"
-      className="relative grid h-14 w-full max-w-32 place-items-center opacity-75 grayscale transition-all duration-300 group-hover:opacity-100 group-hover:grayscale-0"
-    >
-      {missing ? (
-        <span className="text-3xl font-black text-accent-600">
-          {name.split(" ").map((word) => word[0]).join("")}
-        </span>
-      ) : (
+    <>
+      <div className="relative grid h-14 w-full max-w-32 place-items-center">
         <Image
           src={`/images/brands/${slug}.svg`}
           alt=""
@@ -38,8 +39,11 @@ function BrandLogo({ name, slug }: (typeof brands)[number]) {
           className="object-contain"
           onError={() => setMissing(true)}
         />
-      )}
-    </div>
+      </div>
+      <span className="text-center text-sm font-bold text-ink sm:text-base">
+        {name}
+      </span>
+    </>
   );
 }
 
@@ -62,9 +66,6 @@ export default function StatsSection() {
               className="group flex min-w-0 basis-[calc((100%-0.75rem)/2)] flex-col items-center gap-4 rounded-2xl border border-line bg-raised px-4 py-6 shadow-sm transition-all duration-300 hover:border-accent-500 hover:shadow-lg sm:basis-[calc((100%-2rem)/3)] md:basis-[calc((100%-3rem)/4)] lg:basis-[calc((100%-5rem)/6)]"
             >
               <BrandLogo {...brand} />
-              <span className="text-center text-sm font-bold text-ink sm:text-base">
-                {brand.name}
-              </span>
             </li>
           ))}
         </ul>
