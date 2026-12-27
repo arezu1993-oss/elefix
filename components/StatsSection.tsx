@@ -3,46 +3,77 @@
 import Image from "next/image";
 import { useState } from "react";
 
-const brands = [
-  { name: "CAT", slug: "cat" },
-  { name: "John Deere", slug: "john-deere" },
-  { name: "Atlas GmbH", slug: "atlas-gmbh" },
-  { name: "Terex", slug: "terex" },
-  { name: "Grove", slug: "grove", textOnly: true },
-  { name: "Valtra", slug: "valtra", textOnly: true },
-  { name: "CLAAS", slug: "claas" },
-  { name: "SANY", slug: "sany" },
-  { name: "Zoomlion", slug: "zoomlion" },
+type Brand = {
+  name: string;
+  slug: string;
+  href?: string;
+  textOnly?: boolean;
+  showLabel?: boolean;
+};
+
+const brands: Brand[] = [
+  { name: "CAT", slug: "cat", href: "https://www.caterpillar.com/" },
+  { name: "John Deere", slug: "john-deere", href: "https://www.deere.com/en-us" },
+  { name: "Atlas GmbH", slug: "atlas-gmbh", showLabel: true, href: "https://atlasgmbh.com/en/" },
+  { name: "Terex", slug: "terex", href: "https://www.terex.com/" },
+  { name: "Grove", slug: "grove", textOnly: true, href: "https://www.manitowoc.com/grove" },
+  { name: "Valtra", slug: "valtra", textOnly: true, href: "https://www.valtra.com/int/en.html" },
+  { name: "Claas", slug: "claas", href: "https://www.claas.com/de-de" },
+  { name: "Sany", slug: "sany", href: "https://www.sanyglobal.com/product/" },
+  { name: "Zoomlion", slug: "zoomlion", href: "https://en.zoomlion.com/" },
   { name: "Daewoo", slug: "daewoo", textOnly: true },
   { name: "Doosan", slug: "doosan" },
 ];
 
-function BrandLogo({ name, slug, textOnly }: (typeof brands)[number]) {
-  const [missing, setMissing] = useState(false);
-
-  if (textOnly || missing) {
+function Wordmark({ slug, name }: Brand) {
+  if (slug === "grove") {
     return (
-      <span className="grid h-14 w-full max-w-32 place-items-center text-center text-xl leading-tight font-black tracking-tight text-accent-600 sm:text-2xl">
+      <span className="text-[length:21cqw] tracking-tight text-[#4B5558]">
+        GRO<span className="text-[#E30613]">V</span>E
+      </span>
+    );
+  }
+
+  if (slug === "valtra") {
+    return (
+      <span className="relative text-[length:19cqw] italic after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:bg-[#E30613]">
         {name}
       </span>
     );
   }
 
+  return <span className="text-[length:15cqw] tracking-[0.06em]">{name}</span>;
+}
+
+function BrandLogo(brand: Brand) {
+  const { name, slug, textOnly, showLabel } = brand;
+  const [missing, setMissing] = useState(false);
+
   return (
     <>
-      <div className="relative grid h-14 w-full max-w-32 place-items-center">
-        <Image
-          src={`/images/brands/${slug}.svg`}
-          alt=""
-          fill
-          unoptimized
-          className="object-contain"
-          onError={() => setMissing(true)}
-        />
+      <div className="relative @container grid h-12 w-full max-w-[132px] place-items-center">
+        {textOnly ? (
+          <div className="font-sans leading-none font-black whitespace-nowrap text-[#111827] uppercase">
+            <Wordmark {...brand} />
+          </div>
+        ) : missing ? (
+          <span className="text-center font-bold text-ink">{name}</span>
+        ) : (
+          <Image
+            src={`/images/brands/${slug}.svg`}
+            alt={name}
+            fill
+            unoptimized
+            className="object-contain"
+            onError={() => setMissing(true)}
+          />
+        )}
       </div>
-      <span className="text-center text-sm font-bold text-ink sm:text-base">
-        {name}
-      </span>
+      {showLabel && !missing && (
+        <span aria-hidden="true" className="text-center text-sm font-bold text-ink sm:text-base">
+          {name}
+        </span>
+      )}
     </>
   );
 }
@@ -63,9 +94,21 @@ export default function StatsSection() {
             <li
               key={brand.slug}
               dir="ltr"
-              className="group flex min-w-0 basis-[calc((100%-0.75rem)/2)] flex-col items-center gap-4 rounded-2xl border border-line bg-raised px-4 py-6 shadow-sm transition-all duration-300 hover:border-accent-500 hover:shadow-lg sm:basis-[calc((100%-2rem)/3)] md:basis-[calc((100%-3rem)/4)] lg:basis-[calc((100%-5rem)/6)]"
+              className="relative flex h-32 min-w-0 basis-[calc((100%-0.75rem)/2)] flex-col items-center justify-center gap-2 rounded-2xl border border-line bg-raised px-5 py-5 shadow-sm transition duration-300 hover:-translate-y-0.5 hover:border-accent-500 hover:shadow-md sm:basis-[calc((100%-2rem)/3)] md:basis-[calc((100%-3rem)/4)] lg:basis-[calc((100%-5rem)/6)]"
             >
-              <BrandLogo {...brand} />
+              {brand.href ? (
+                <a
+                  href={brand.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={brand.name}
+                  className="absolute inset-0 flex flex-col items-center justify-center gap-2 rounded-[inherit] p-5"
+                >
+                  <BrandLogo {...brand} />
+                </a>
+              ) : (
+                <BrandLogo {...brand} />
+              )}
             </li>
           ))}
         </ul>

@@ -92,7 +92,7 @@ export default function TrustSection() {
                     <Image
                       {...service.image}
                       alt={service.title}
-                      className="relative z-10 h-full w-full object-contain"
+                      className="relative z-10 h-full w-full object-cover"
                     />
                     <Link
                       href={service.href}
